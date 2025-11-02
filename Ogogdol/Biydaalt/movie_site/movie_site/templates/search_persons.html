@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Хүн хайх{% endblock %}
+
+{% block content %}
+<div class="search-persons">
+    <h2>Хүн хайх</h2>
+    <form method="GET" action="{{ url_for('search_persons') }}" class="mb-4">
+        <div class="form-group mb-2">
+            <input type="text" name="name" placeholder="Хүн нэр" class="form-control bg-dark text-light border border-danger">
+        </div>
+        <div class="form-group mb-2">
+            <input type="number" name="birth_year" placeholder="Төрсөн он" class="form-control bg-dark text-light border border-danger">
+        </div>
+        <button type="submit" class="btn btn-danger">Хайх</button>
+    </form>
+
+    {% if persons %}
+    <h4>Үр дүн:</h4>
+    <ul class="list-group bg-dark border border-danger">
+        {% for person in persons %}
+        <li class="list-group-item bg-dark text-light border border-danger">
+            <a href="{{ url_for('person_detail', person_id=person.id) }}">{{ person.name }} ({{ person.birth_year or "Мэдээлэлгүй" }})</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% elif persons is not none %}
+    <p>Хайлтанд тохирох хүн олдсонгүй.</p>
+    {% endif %}
+</div>
+{% endblock %}

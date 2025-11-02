@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Add Person{% endblock %}
+
+{% block content %}
+<h2>Add Person</h2>
+<form method="POST">
+    <input class="form-control mb-2" name="name" placeholder="Name" required>
+    <input class="form-control mb-2" name="birth_year" type="number" placeholder="Birth Year (optional)">
+    <input class="form-control mb-2" name="image" placeholder="Image URL (optional)">
+    <button type="submit" class="btn btn-danger">Add Person</button>
+</form>
+{% endblock %}

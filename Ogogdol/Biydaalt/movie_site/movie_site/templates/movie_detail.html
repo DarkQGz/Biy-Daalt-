@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title if movie else "Кино" }}{% endblock %}
+
+{% block content %}
+<div class="movie-detail container mt-4">
+    {% if movie %}
+    <!-- Movie info -->
+    <div class="row mb-4 border border-danger p-3">
+        <div class="col-md-4">
+            {% if movie.image %}
+            <img src="{{ url_for('static', filename='images/movies/' ~ movie.image) }}" 
+                 alt="{{ movie.title }}" class="img-fluid border border-danger">
+            {% endif %}
+        </div>
+        <div class="col-md-8 text-light">
+            <h2>{{ movie.title }} ({{ movie.year }})</h2>
+            <p>{{ movie.description or "Тайлбар ороогүй байна." }}</p>
+            <p><strong>Дундаж үнэлгээ:</strong> {{ avg_rating or "Үнэлгээ байхгүй" }}</p>
+        </div>
+    </div>
+
+    <!-- Cast & crew -->
+    <div class="cast-crew mb-4">
+        <h3 class="text-danger">Кино багийн мэдээлэл</h3>
+        <div class="row">
+            {% for role, people_list in cast_crew.items() %}
+            <div class="col-md-6 mb-2">
+                <h5 class="text-light">{{ role }}</h5>
+                <ul class="list-group bg-dark border border-danger">
+                    {% for person in people_list %}
+                    <li class="list-group-item bg-dark text-light border border-danger">
+                        <a href="{{ url_for('person_detail', id=person.id) }}">{{ person.name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="reviews mb-4">
+        <h3 class="text-danger">Сэтгэгдэл</h3>
+
+        {% if current_user %}
+        <!-- Add review form -->
+        <form method="POST" action="{{ url_for('add_review', movie_id=movie.id) }}" class="mb-3">
+            <textarea class="form-control mb-2" name="summary" placeholder="Сэтгэгдэл бичих" required></textarea>
+            <input class="form-control mb-2" type="number" name="rating" min="1" max="10" placeholder="Үнэлгээ (1-10)" required>
+            <button type="submit" class="btn btn-danger">Бичих</button>
+        </form>
+        {% else %}
+        <p class="text-light">Сэтгэгдэл бичихийн тулд <a href="{{ url_for('login') }}">нэвтрэх</a> хэрэгтэй.</p>
+        {% endif %}
+
+        {% if reviews %}
+        <ul class="list-group bg-dark border border-danger">
+            {% for review in reviews %}
+            <li class="list-group-item bg-dark text-light border border-danger">
+                <strong>{{ review.user_name }}</strong> ({{ review.rating }}/10):
+                <p>{{ review.summary }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-light">Кинонд ямар ч сэтгэгдэл байхгүй байна.</p>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="text-light">Кино олдсонгүй.</p>
+    {% endif %}
+</div>
+{% endblock %}

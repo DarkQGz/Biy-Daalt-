@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Кино хайх{% endblock %}
+
+{% block content %}
+<div class="search-movies">
+    <h2>Кино хайх</h2>
+    <form method="GET" action="{{ url_for('search_movies') }}" class="mb-4">
+        <div class="form-group mb-2">
+            <input type="text" name="title" placeholder="Киноны нэр" class="form-control bg-dark text-light border border-danger">
+        </div>
+        <div class="form-group mb-2">
+            <input type="number" name="year" placeholder="Нээлт хийсэн он" class="form-control bg-dark text-light border border-danger">
+        </div>
+        <button type="submit" class="btn btn-danger">Хайх</button>
+    </form>
+
+    {% if movies %}
+    <h4>Үр дүн:</h4>
+    <ul class="list-group bg-dark border border-danger">
+        {% for movie in movies %}
+        <li class="list-group-item bg-dark text-light border border-danger">
+            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">{{ movie.title }} ({{ movie.year }})</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% elif movies is not none %}
+    <p>Хайлтанд тохирох кино олдсонгүй.</p>
+    {% endif %}
+</div>
+{% endblock %}

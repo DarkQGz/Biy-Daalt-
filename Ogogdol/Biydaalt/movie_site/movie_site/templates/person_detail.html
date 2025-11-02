@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4 border border-danger p-3">
+        <div class="col-md-4">
+            {% if person.image %}
+            <img src="{{ url_for('static', filename='images/people/' + person.image) }}" class="img-fluid border border-danger" alt="{{ person.name }}">
+            {% endif %}
+        </div>
+        <div class="col-md-8 text-light">
+            <h2>{{ person.name }} ({{ person.birth_year or "Тодорхойгүй" }})</h2>
+        </div>
+    </div>
+
+    <div class="person-movies">
+        <h3 class="text-danger">Кинонууд</h3>
+        {% if person.movies %}
+        <ul class="list-group bg-dark border border-danger">
+            {% for movie in person.movies %}
+            <li class="list-group-item bg-dark text-light border border-danger">
+                <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">{{ movie.title }} ({{ movie.year or "Тодорхойгүй" }})</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-light">Энэ хүн ямар ч кинонд оролцоогүй байна.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ role }}s{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-danger mb-3">{{ role }}s</h2>
+
+    <!-- Search -->
+    <form method="GET" class="mb-3">
+        <input type="text" name="search" class="form-control" placeholder="Search {{ role }}s..." value="{{ request.args.get('search', '') }}">
+    </form>
+
+    <div class="row">
+        {% for person in people %}
+        <div class="col-md-3 mb-4">
+            <div class="card bg-dark text-light border border-danger h-100">
+                {% if person.image %}
+                <img src="{{ url_for('static', filename='images/people/' + person.image) }}" class="card-img-top" alt="{{ person.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ person.name }}</h5>
+                    <p class="card-text">{{ person.birth_year or "Үгүй" }}</p>
+                    <a href="{{ url_for('person_detail', id=person.id) }}" class="btn btn-danger btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

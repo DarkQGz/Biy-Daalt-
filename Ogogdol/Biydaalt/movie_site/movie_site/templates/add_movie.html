@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Add Movie{% endblock %}
+
+{% block content %}
+<h2>Add Movie</h2>
+<form method="POST">
+    <input class="form-control mb-2" name="title" placeholder="Title" required>
+    <input class="form-control mb-2" name="year" type="number" placeholder="Year" required>
+    <input class="form-control mb-2" name="image" placeholder="Image URL (optional)">
+    <textarea class="form-control mb-2" name="description" placeholder="Description (optional)"></textarea>
+    <button type="submit" class="btn btn-danger">Add Movie</button>
+</form>
+{% endblock %}
